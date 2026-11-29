@@ -125,6 +125,13 @@ const orgRows = [[group('advisors'), group('trustees')], [group('supervisor'), g
     .org__box + .org__box::before { content: none; }
     .org__row::after { content: ''; position: absolute; top: 50%; left: 25%; right: 25%; border-top: 2px solid var(--line-c); }
     .org__row:first-of-type::after { border-top-style: dashed; }
+    /* one bus line between the board rows: each top box drops onto it, each bottom box hangs from it (client sketch) */
+    .org__row + .org__row::before { left: calc((100% - var(--gap)) / 4); right: calc((100% - var(--gap)) / 4); top: calc(var(--gap) / -2); height: 0; border-left: 0; border-top: 2px solid var(--line-c); }
+    .org__row:first-of-type .org__box::after, .org__row + .org__row .org__box::before { content: ''; position: absolute; left: 50%; height: calc(var(--gap) / 2 + 4px); border-left: 2px solid var(--line-c); }
+    .org__row:first-of-type .org__box::after { top: 100%; }
+    .org__row + .org__row .org__box::before { bottom: 100%; }
+    /* divisions hang from Board of Management (right column centre) */
+    .org__divs::before { left: calc(100% - (100% - var(--gap)) / 4); }
   }
   .group__title { margin: 0 0 2rem; }
   .people { display: grid; gap: 2rem 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); }
