@@ -16,8 +16,12 @@ export const config = {
   get address(): string {
     return this.addressLines.join(', ');
   },
-  /** Map pin, from the client's Google Maps link (YAYASAN COHESION): https://maps.app.goo.gl/i7zc6SzTsPVgWw5bA */
-  mapCoords: '-6.4024905,106.877416',
+  /**
+   * Google Maps place ID (CID, 0x9c2346d28cfebe6f in decimal) of YAYASAN COHESION, from the client's link
+   * https://maps.app.goo.gl/i7zc6SzTsPVgWw5bA. Embedding by place, not coordinates, makes "Open in Maps"
+   * show the listing instead of an unnamed pin.
+   */
+  mapCid: '11250914164224212591',
   /** Not supplied yet. Empty string hides every LinkedIn link. */
   linkedin: '',
   profilePdf: '/COHESION-Organization-Profile.pdf',

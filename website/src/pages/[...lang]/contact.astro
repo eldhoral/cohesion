@@ -13,7 +13,7 @@ const lang: Locale = Astro.params.lang === 'id' ? 'id' : 'en';
 const d = t(lang);
 const c = d.contact;
 const hero = photo('contactHero');
-const mapSrc = `https://www.google.com/maps?q=${config.mapCoords}&z=17&output=embed`;
+const mapSrc = `https://www.google.com/maps?cid=${config.mapCid}&z=17&output=embed`;
 // Order asked by the client: Office, Email, (WhatsApp added), LinkedIn
 const cards = [
   { key: 'office', title: c.office, text: config.address, href: undefined as string | undefined },
