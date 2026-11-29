@@ -144,7 +144,43 @@ Add `alias@cohesion-foundation.org target@cohesion-foundation.org` to `/etc/post
 
 ### Sender name and signature
 
-Set by each person in their mail app (Outlook: Settings → Accounts → *Full Name*). The server does not set it.
+**The sender name of every mailbox is its OpenCloud profile name.** Whatever name the mail app sets is replaced for
+mail submitted on port 587. How it works:
+- `/usr/local/sbin/sender-name-sync` (cron every 5 min, `/etc/cron.d/sender-name-sync`) reads `mail` +
+  `displayName` from OpenCloud's LDAP. It writes `/etc/postfix/submission_header_checks` (generated; don't edit by hand)
+  and reloads Postfix only when something changed. Log: `journalctl -t sender-name-sync`.
+- The `subcleanup` service applies that file (`master.cf`: `submission … -o cleanup_service_name=subcleanup`).
+- **To change someone's sender name:** change their profile name in OpenCloud (Admin Settings → Users).
+  It applies within 5 minutes; run `sudo /usr/local/sbin/sender-name-sync` to apply it now.
+- Test without sending:
+  `postmap -q "From: <user@cohesion-foundation.org>" regexp:/etc/postfix/submission_header_checks`
+- The copy in the sender's own *Sent* folder keeps the app's name (the app saves that copy itself). Recipients see the forced name.
+
+**Signature photos:**
+- `/usr/local/sbin/avatar-sync` (cron every 15 min, `/etc/cron.d/avatar-sync`) copies each member's OpenCloud profile
+  photo (240×240 JPEG) to `/var/www/avatars/<token>.jpg`. Caddy serves it at `https://mail.cohesion-foundation.org/avatars/<token>.jpg`.
+- `<token>` = HMAC of the username with `/etc/avatar-sync/secret`, so URLs can't be guessed. **Never change or delete
+  that secret**: every signature ever sent would lose its photo.
+- Members without a photo get `info`'s picture. The username → URL map is in `/etc/avatar-sync/urls.json`.
+- avatar-sync also writes `/etc/postfix/signatures.json` (address → OpenCloud name + photo URL) for the signature filter.
+
+**Server-side signatures** (added 2026-11-29). Every email submitted on port 587 gets the sender's signature
+(photo, name, `COHESION Foundation`, address):
+- `master.cf`: `submission … -o content_filter=sigfilter:dummy`, plus the `sigfilter` pipe service
+  (user `sigfilter`, argv `/usr/local/bin/signature-filter -f ${sender} -- ${recipient}`).
+- The filter changes only the main HTML part (photo signature, marked `<!-- cohesion-signature -->`) and the main
+  text part (`-- ` block). It never touches attachments, skips signed/encrypted mail, and never adds a second signature.
+- **On any error it reinjects the original unchanged** (logged as `signature-filter:` in syslog), so mail never gets stuck.
+- New members and name/photo changes are picked up automatically within 15 minutes (avatar-sync).
+- Reinjected mail goes via `sendmail` → pickup and isn't filtered again. Mail from outside and OpenCloud notifications never pass the filter.
+- To switch it off: remove the `-o content_filter=sigfilter:dummy` line under `submission`, then `systemctl reload postfix`.
+- Test without sending through 587:
+  `sudo -u sigfilter /usr/local/bin/signature-filter -f user@cohesion-foundation.org -- ncadmin@cohesion-foundation.org < test.eml`
+- `signatures/` on the admin Mac holds the earlier per-member HTML files (for pasting into a mail app). They're no longer
+  needed and shouldn't be used, or the signature appears twice.
+
+Sender **photos** next to the name (the inbox circle) can't be set from the server: email has no photo field, and recipients' apps look photos up
+themselves (e.g. a Google account on that address for Gmail recipients, Gravatar for some apps, BIMI logo for the whole domain).
 
 ## Backup
 

@@ -185,12 +185,40 @@ if the settings aren't found automatically. Use the values from 2.1.
 
 ### 2.6 Your name and signature
 
-The name recipients see and your signature are set **in your mail app**:
+The **name recipients see** is your OpenCloud profile name. The server sets it automatically, whatever name
+your mail app shows. If your name is wrong, ask the admin to correct it in OpenCloud; the change applies to your
+emails within a few minutes.
 
-- **Outlook for Mac:** Settings → Accounts → your account → *Full Name*; signatures under Settings → Signatures.
-- **Classic Outlook:** File → Account Settings → your account → *Your Name*; File → Options → Mail → Signatures.
+Your **signature** is added **automatically by the server** to every email you send: your photo (from
+OpenCloud), your name, `COHESION Foundation` and your email address. You don't need to set anything up, on any device.
 
-### 2.7 Good to know
+- **Don't add a signature in your mail app**, or it appears twice. If you already set one, remove it:
+  Outlook for Mac → Settings → Signatures; Classic Outlook → File → Options → Mail → Signatures;
+  iPhone → Settings → Apps → Mail → Signature (clear the text).
+- In replies, the signature appears at the very bottom of the email, below the earlier messages.
+- Your photo in the signature updates automatically when you change your OpenCloud profile picture (within about
+  15 minutes). Some recipients' mail apps hide pictures until they click *Show images*.
+
+### 2.7 Your photo in emails
+
+**1. Profile photo in OpenCloud (do this first).** Sign in to OpenCloud → your initials (top right) → **Preferences**
+→ **Profile** → **Upload** under *Profile picture*. A clear, square head-and-shoulders photo works best.
+This photo is used in your email signature, and updates there automatically within about 15 minutes.
+
+**2. Photo next to your name in Gmail (optional, recommended).** Gmail users see a round photo next to your name only
+if your address has a Google account with a photo. Create one for your foundation address once:
+
+1. Go to **https://accounts.google.com/signup** and enter your first and last name.
+2. On *Choose your Gmail address* (or *How you'll sign in*), choose **Use your existing email** and enter
+   your address, e.g. `easri@cohesion-foundation.org`.
+3. Google sends a code to that address. Open Outlook, copy the code, and enter it.
+4. Choose a password for this Google account. **Use a different password** from your foundation password.
+5. Go to **https://myaccount.google.com → Personal info → Profile picture** and upload the same photo as in OpenCloud.
+
+This Google account is yours personally; it doesn't give Google access to your foundation mailbox.
+Gmail recipients see the photo on your emails from then on (it can take a day to appear).
+
+### 2.8 Good to know
 
 - **Large files:** attachments can be up to about 18 MB in total. For bigger files, upload them to OpenCloud and share a link (section 1.5).
 - **Junk mail** goes to the *Junk Email* folder. Check it if you're missing a message.
