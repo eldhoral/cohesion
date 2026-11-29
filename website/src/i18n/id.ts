@@ -17,7 +17,6 @@ export const id: typeof en = {
     whatsapp: 'Chat di WhatsApp',
     downloadProfile: 'Unduh Profil Organisasi',
     home: 'Beranda',
-    photosCredit: 'Foto: Unsplash',
     followLinkedIn: 'Ikuti di LinkedIn',
     breadcrumb: 'Rantai navigasi',
   },

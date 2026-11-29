@@ -15,7 +15,6 @@ export const en = {
     whatsapp: 'Chat on WhatsApp',
     downloadProfile: 'Download Organization Profile',
     home: 'Home',
-    photosCredit: 'Photos: Unsplash',
     followLinkedIn: 'Follow on LinkedIn',
     breadcrumb: 'Breadcrumb',
   },
