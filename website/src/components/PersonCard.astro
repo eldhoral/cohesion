@@ -10,11 +10,13 @@ const href = localePath(lang, `/about/team/${person.slug}/`);
 <a class="card" href={href} data-person={person.slug}>
   <Image class="card__img" src={personImage(person.photo)} alt={person.name} widths={[320, 560]} sizes="(min-width: 60rem) 22vw, (min-width: 40rem) 30vw, 70vw" loading="lazy" />
   <span class="card__name">{person.name}</span>
-  {person.lines ? person.lines[lang].map((l) => <span class="card__role">{l}</span>) : <span class="card__role">{person.role[lang]}</span>}
+  <span class="card__roles">{person.lines ? person.lines[lang].map((l) => <span class="card__role">{l}</span>) : <span class="card__role">{person.role[lang]}</span>}</span>
   <span class="visually-hidden">{t(lang).team.viewProfile}</span>
 </a>
 <style>
-  .card { display: flex; flex-direction: column; gap: 0.25rem; text-decoration: none; color: var(--ink); }
+  /* subgrid: cards in one row share photo / name / title rows, so titles line up even when a name wraps */
+  .card { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0.25rem; align-content: start; text-decoration: none; color: var(--ink); }
+  .card__roles { display: grid; align-content: start; gap: 0.25rem; }
   .card__img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 20%; border-radius: var(--radius); background: var(--mist); margin-bottom: 0.75rem; transition: transform 0.35s var(--ease), box-shadow 0.35s; }
   .card:hover .card__img { transform: translateY(-4px); box-shadow: var(--shadow); }
   .card__name { font: 700 1.125rem / 1.25 var(--font-head); color: var(--navy-deep); }
