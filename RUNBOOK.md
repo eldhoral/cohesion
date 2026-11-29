@@ -162,22 +162,11 @@ mail submitted on port 587. How it works:
 - `<token>` = HMAC of the username with `/etc/avatar-sync/secret`, so URLs can't be guessed. **Never change or delete
   that secret**: every signature ever sent would lose its photo.
 - Members without a photo get `info`'s picture. The username → URL map is in `/etc/avatar-sync/urls.json`.
-- avatar-sync also writes `/etc/postfix/signatures.json` (address → OpenCloud name + photo URL) for the signature filter.
-
-**Server-side signatures** (added 2026-11-29). Every email submitted on port 587 gets the sender's signature
-(photo, name, `COHESION Foundation`, address):
-- `master.cf`: `submission … -o content_filter=sigfilter:dummy`, plus the `sigfilter` pipe service
-  (user `sigfilter`, argv `/usr/local/bin/signature-filter -f ${sender} -- ${recipient}`).
-- The filter changes only the main HTML part (photo signature, marked `<!-- cohesion-signature -->`) and the main
-  text part (`-- ` block). It never touches attachments, skips signed/encrypted mail, and never adds a second signature.
-- **On any error it reinjects the original unchanged** (logged as `signature-filter:` in syslog), so mail never gets stuck.
-- New members and name/photo changes are picked up automatically within 15 minutes (avatar-sync).
-- Reinjected mail goes via `sendmail` → pickup and isn't filtered again. Mail from outside and OpenCloud notifications never pass the filter.
-- To switch it off: remove the `-o content_filter=sigfilter:dummy` line under `submission`, then `systemctl reload postfix`.
-- Test without sending through 587:
-  `sudo -u sigfilter /usr/local/bin/signature-filter -f user@cohesion-foundation.org -- ncadmin@cohesion-foundation.org < test.eml`
-- `signatures/` on the admin Mac holds the earlier per-member HTML files (for pasting into a mail app). They're no longer
-  needed and shouldn't be used, or the signature appears twice.
+- **Signatures are set by each member in their mail app.** A server-side signature filter was tried on 2026-11-29
+  and removed the same day at the client's request (no filter in `master.cf` anymore).
+- `signatures/` on the admin Mac holds optional ready-made HTML signatures (photo, name, foundation, email) that
+  members can paste into their app. `make_signatures.py` regenerates them from the names and photo URLs
+  (`/etc/avatar-sync/urls.json`).
 
 Sender **photos** next to the name (the inbox circle) can't be set from the server: email has no photo field, and recipients' apps look photos up
 themselves (e.g. a Google account on that address for Gmail recipients, Gravatar for some apps, BIMI logo for the whole domain).

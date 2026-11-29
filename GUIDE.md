@@ -189,15 +189,16 @@ The **name recipients see** is your OpenCloud profile name. The server sets it a
 your mail app shows. If your name is wrong, ask the admin to correct it in OpenCloud; the change applies to your
 emails within a few minutes.
 
-Your **signature** is added **automatically by the server** to every email you send: your photo (from
-OpenCloud), your name, `COHESION Foundation` and your email address. You don't need to set anything up, on any device.
+Your **signature** is set by you, in your mail app:
 
-- **Don't add a signature in your mail app**, or it appears twice. If you already set one, remove it:
-  Outlook for Mac → Settings → Signatures; Classic Outlook → File → Options → Mail → Signatures;
-  iPhone → Settings → Apps → Mail → Signature (clear the text).
-- In replies, the signature appears at the very bottom of the email, below the earlier messages.
-- Your photo in the signature updates automatically when you change your OpenCloud profile picture (within about
-  15 minutes). Some recipients' mail apps hide pictures until they click *Show images*.
+- **Outlook for Mac:** Outlook → **Settings → Signatures → +**, write or paste your signature, then set it as the
+  default for *New messages* and *Replies/forwards*.
+- **Classic Outlook (Windows):** **File → Options → Mail → Signatures → New**.
+- **iPhone Mail:** **Settings → Apps → Mail → Signature** (text only).
+
+Optional: the admin can give you a ready-made signature file with your OpenCloud photo, name and email
+(e.g. `easri.html`). Open it in your browser, press **Cmd+A / Ctrl+A** then **Cmd+C / Ctrl+C**, and paste it
+into the signature editor. Its photo updates automatically when you change your OpenCloud profile picture.
 
 ### 2.7 Your photo in emails
 
