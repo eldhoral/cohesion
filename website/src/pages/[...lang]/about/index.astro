@@ -129,7 +129,8 @@ const orgRows = [[group('advisors'), group('trustees')], [group('supervisor'), g
     .org__row + .org__row::before { left: calc((100% - var(--gap)) / 4); right: calc((100% - var(--gap)) / 4); top: calc(var(--gap) / -2); height: 0; border-left: 0; border-top: 2px solid var(--line-c); }
     .org__row:first-of-type .org__box::after, .org__row + .org__row .org__box::before { content: ''; position: absolute; left: 50%; height: calc(var(--gap) / 2 + 4px); border-left: 2px solid var(--line-c); }
     .org__row:first-of-type .org__box::after { top: 100%; }
-    .org__row + .org__row .org__box::before { bottom: 100%; }
+    /* top: auto clears the phone stem's top, which would otherwise win over bottom on the second box */
+    .org__row + .org__row .org__box::before { top: auto; bottom: 100%; }
     /* divisions hang from Board of Management (right column centre) */
     .org__divs::before { left: calc(100% - (100% - var(--gap)) / 4); }
   }
