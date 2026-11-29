@@ -13,7 +13,16 @@ Static bilingual (English / Indonesian) site for Yayasan COHESION, built with [A
 | `npm run check` | rules over `dist/` (run after a build): twins in both languages, no dead links, alt text, no placeholders, SEO tags, per-page rules |
 | `npm run layout` | opens every page in Chrome at 360, 768 and 1280px, fails on horizontal scroll, saves screenshots to `.layout-shots/` (needs Google Chrome) |
 
-Deploy the `dist/` folder to any static host. English pages are at `/`, Indonesian at `/id/`. The 404 page is `dist/404.html` (a copy of `dist/404/index.html`); Netlify, Cloudflare Pages and GitHub Pages pick it up on their own. For nginx: `error_page 404 /404.html;`.
+English pages are at `/`, Indonesian at `/id/`. The 404 page is `dist/404.html` (a copy of `dist/404/index.html`); Netlify, Cloudflare Pages and GitHub Pages pick it up on their own. For nginx: `error_page 404 /404.html;`.
+
+## Deploy and client approval
+
+Vercel builds from GitHub (`../vercel.json`). `main` is the live site at https://cohesion-foundation.org (`www.` redirects to it).
+
+1. Make the change on `dev` (`git switch dev`), commit, `git push`.
+2. Vercel deploys `dev` as a preview. Send the client the preview link (Vercel → Deployments, or the branch link `cohesion-git-dev-…vercel.app`). Preview pages are not indexed by search engines.
+3. When the client approves, open a pull request from `dev` to `main` (`gh pr create --base main --head dev`) and merge it. Vercel then deploys the live site.
+4. Never commit directly to `main`.
 
 ## Where things live
 
@@ -41,4 +50,3 @@ Deploy the `dist/` folder to any static host. English pages are at `/`, Indonesi
 4. Review of the Indonesian copy (list in `../docs/superpowers/plans/id-copy-review.md`).
 5. Confirm the photo tiles on About Us (wheat, rice, salt, environment, healthy plate, school bench) are what Eriana meant by "alternatives".
 6. Confirm the "rooted in Depok" wording stays on About Us. (The Notarial Deed card was removed at the client's request.)
-7. Which host is canonical: `cohesion-foundation.org` (used now) or `www.`; change `site` in `astro.config.mjs` and `src/config.ts`.
