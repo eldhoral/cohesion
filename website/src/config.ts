@@ -16,6 +16,8 @@ export const config = {
   get address(): string {
     return this.addressLines.join(', ');
   },
+  /** Map pin, from the client's Google Maps link (YAYASAN COHESION): https://maps.app.goo.gl/i7zc6SzTsPVgWw5bA */
+  mapCoords: '-6.4024905,106.877416',
   /** Not supplied yet. Empty string hides every LinkedIn link. */
   linkedin: '',
   profilePdf: '/COHESION-Organization-Profile.pdf',
