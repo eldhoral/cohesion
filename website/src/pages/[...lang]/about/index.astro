@@ -125,12 +125,17 @@ const orgRows = [[group('advisors'), group('trustees')], [group('supervisor'), g
     .org__box + .org__box::before { content: none; }
     .org__row::after { content: ''; position: absolute; top: 50%; left: 25%; right: 25%; border-top: 2px solid var(--line-c); }
     .org__row:first-of-type::after { border-top-style: dashed; }
-    /* one bus line between the board rows: each top box drops onto it, each bottom box hangs from it (client sketch) */
-    .org__row + .org__row::before { left: calc((100% - var(--gap)) / 4); right: calc((100% - var(--gap)) / 4); top: calc(var(--gap) / -2); height: 0; border-left: 0; border-top: 2px solid var(--line-c); }
-    .org__row:first-of-type .org__box::after, .org__row + .org__row .org__box::before { content: ''; position: absolute; left: 50%; height: calc(var(--gap) / 2 + 4px); border-left: 2px solid var(--line-c); }
-    .org__row:first-of-type .org__box::after { top: 100%; }
+    /* Bracket from the client's sketch, drawn as ONE element under the top row (left, right and bottom borders),
+       so its corners can't drift apart from the drops at any zoom: Advisors drop at 45% of their box, Trustees at 58%.
+       Supervisors (58%) and Management (centre) hang from it, ending inside the line's 2px, so no stub shows.
+       --col = one column's width. */
+    .org { --col: calc((100% - var(--gap)) / 2); }
+    .org__row:first-of-type::before { content: ''; position: absolute; top: 100%; left: calc(var(--col) * 0.45); right: calc(var(--col) * 0.42 - 2px); height: calc(var(--gap) / 3); border: 2px solid var(--line-c); border-top: 0; box-sizing: border-box; }
+    .org__row + .org__row::before { content: none; }
     /* top: auto clears the phone stem's top, which would otherwise win over bottom on the second box */
-    .org__row + .org__row .org__box::before { top: auto; bottom: 100%; }
+    .org__row + .org__row .org__box::before { content: ''; position: absolute; top: auto; bottom: 100%; height: calc(var(--gap) * 2 / 3 + 3px); border-left: 2px solid var(--line-c); }
+    .org__row + .org__row .org__box:nth-child(1)::before { left: 58%; }
+    .org__row + .org__row .org__box:nth-child(2)::before { left: 50%; }
     /* divisions hang from Board of Management (right column centre) */
     .org__divs::before { left: calc(100% - (100% - var(--gap)) / 4); }
   }
