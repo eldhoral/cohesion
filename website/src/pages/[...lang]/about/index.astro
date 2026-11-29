@@ -4,9 +4,8 @@ import PageHero from '../../../components/PageHero.astro';
 import Eyebrow from '../../../components/Eyebrow.astro';
 import PhotoTile from '../../../components/PhotoTile.astro';
 import PersonCard from '../../../components/PersonCard.astro';
-import AdvisorCard from '../../../components/AdvisorCard.astro';
 import { teamGroups } from '../../../data/people.ts';
-import { advisors } from '../../../data/advisors.ts';
+import { areas } from '../../../data/areas.ts';
 import { photo } from '../../../data/images.ts';
 import { t, type Locale } from '../../../i18n/index.ts';
 
@@ -26,6 +25,14 @@ const tiles = ([
   ['plate', 'tilePlate'],
   ['school', 'tileSchool'],
 ] as const).map(([tile, key]) => ({ tile, image: photo(key).src, alt: photo(key).alt[lang] }));
+const group = (k: (typeof teamGroups)[number]['key']) => {
+  const g = teamGroups.find((x) => x.key === k)!;
+  // Advisors carry no positions; a role that just repeats the box title (Pengawas) is dropped.
+  const roles = k === 'advisors' ? [] : [...new Set(g.people.map((p) => p.role[lang]))].filter((r) => r !== g.title[lang]);
+  return { key: k, title: g.title[lang], roles };
+};
+// Chart rows: each pair sits side by side, as the client asked.
+const orgRows = [[group('advisors'), group('trustees')], [group('supervisor'), group('management')]];
 ---
 <Base title={a.title} description={a.description}>
   <PageHero lang={lang} title={a.title} subtitle={a.subtitle} image={hero.src} />
@@ -51,6 +58,23 @@ const tiles = ([
       <Eyebrow>{d.team.title}</Eyebrow>
       <h2>{a.team.title}</h2>
       <p class="lead">{a.team.text}</p>
+      <figure class="org" data-org aria-labelledby="org-title">
+        <h3 id="org-title" class="org__title">{a.org.title}</h3>
+        {orgRows.map((row) => (
+          <div class="org__row">
+            {row.map((b) => (
+              <div class:list={['org__box', { 'org__box--advisory': b.key === 'advisors' }]}>
+                <strong>{b.title}</strong>
+                {b.roles.length > 0 && <span>{b.roles.join(' · ')}</span>}
+              </div>
+            ))}
+          </div>
+        ))}
+        <div class="org__divs">
+          <strong>{a.org.divisions}</strong>
+          <ul>{areas.map((x) => <li data-org-division>{x.name[lang]}</li>)}</ul>
+        </div>
+      </figure>
     </div>
   </section>
 
@@ -58,15 +82,9 @@ const tiles = ([
     <section class:list={['section', 'group', { 'group--alt': i % 2 === 0 }]} data-group={g.key}>
       <div class="container">
         <h3 class="group__title">{g.title[lang]}</h3>
-        {g.key === 'advisors' ? (
-          <div class="advisors">
-            {advisors.map((x) => <AdvisorCard advisor={x} lang={lang} />)}
-          </div>
-        ) : (
-          <div class="people">
-            {g.people?.map((p) => <PersonCard person={p} lang={lang} />)}
-          </div>
-        )}
+        <div class="people">
+          {g.people.map((p) => <PersonCard person={p} lang={lang} />)}
+        </div>
       </div>
     </section>
   ))}
@@ -85,8 +103,31 @@ const tiles = ([
   .lead { color: var(--muted); max-width: 40rem; margin: 0; }
   .team-intro { scroll-margin-top: 5rem; padding-bottom: 2.5rem; }
   .group--alt { background: var(--mist); }
+  /* Org chart: positions only. Lines are borders on pseudo-elements; the vertical stem runs through the gap between a pair. */
+  .org { margin: 3rem 0 0; --gap: 2.5rem; --line-c: var(--teal); }
+  .org__title { margin: 0 0 1.5rem; }
+  .org__row, .org__divs { position: relative; }
+  .org__row { display: grid; gap: 1rem; }
+  .org__row + .org__row, .org__divs { margin-top: var(--gap); }
+  .org__row + .org__row::before, .org__divs::before { content: ''; position: absolute; left: 50%; top: calc(var(--gap) * -1); height: var(--gap); border-left: 2px solid var(--line-c); }
+  .org__box { display: grid; gap: 0.25rem; align-content: center; text-align: center; background: #fff; border: 2px solid var(--teal); border-radius: var(--radius); padding: 1rem 1.25rem; position: relative; z-index: 1; }
+  .org__box--advisory { border-style: dashed; }
+  .org__box + .org__box::before { content: ''; position: absolute; left: 50%; top: calc(-1rem - 2px); height: 1rem; border-left: 2px solid var(--line-c); }
+  .org__box strong, .org__divs > strong { font: 700 1.0625rem var(--font-head); color: var(--navy-deep); }
+  .org__box span { color: var(--muted); font-size: var(--step-small); }
+  .org__divs { background: var(--navy-deep); border-radius: var(--radius); padding: 1.25rem; text-align: center; }
+  .org__divs > strong { color: #fff; display: block; margin-bottom: 1rem; }
+  .org__divs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: 1fr; }
+  .org__divs li { background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.2); border-radius: 0.5rem; padding: 0.75rem; color: #fff; font-size: var(--step-small); font-weight: 700; display: grid; place-items: center; }
+  @media (min-width: 40rem) {
+    .org__row { grid-template-columns: 1fr 1fr; gap: var(--gap); }
+    .org__divs ul { grid-template-columns: repeat(2, 1fr); }
+    .org__box + .org__box::before { content: none; }
+    .org__row::after { content: ''; position: absolute; top: 50%; left: 25%; right: 25%; border-top: 2px solid var(--line-c); }
+    .org__row:first-of-type::after { border-top-style: dashed; }
+  }
   .group__title { margin: 0 0 2rem; }
-  .people { display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
-  .advisors { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
-  @media (min-width: 60rem) { .bg { grid-template-columns: 1fr 1fr; } }
+  .people { display: grid; gap: 2rem 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); }
+  /* max 4 per row: 8 advisors sit as 4 + 4 */
+  @media (min-width: 60rem) { .people { grid-template-columns: repeat(4, 1fr); } .bg { grid-template-columns: 1fr 1fr; } .org__divs ul { grid-template-columns: repeat(3, 1fr); } }
 </style>

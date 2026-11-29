@@ -79,6 +79,7 @@ export const en = {
       visionLabel: 'Our vision',
       vision: 'Healthy, empowered and inclusive communities, living in a sustainable environment.',
       missionLabel: 'Our mission',
+      valuesLabel: 'Our values',
       mission:
         'To advance health, nutrition, education, empowerment, social protection and environmental sustainability through evidence, capacity development, community empowerment, policy strengthening and inclusive partnerships.',
     },
@@ -104,15 +105,16 @@ export const en = {
     subtitle: 'Our background, how COHESION is organised, and the people who lead and guide it.',
     bg: {
       eyebrow: 'Background',
-      title: 'A foundation of experts, rooted in Depok',
+      title: 'A foundation of experts, rooted in Indonesia',
       p1: 'The Center of Health Environment Sustainable Innovation Outreach Nutrition (COHESION) is a social and humanitarian foundation headquartered in Indonesia. COHESION is committed to advancing health, nutrition, education, empowerment, social protection, and environmental sustainability. The Foundation works with a broad range of stakeholders, including government and public institutions, the private sector, development partners, donors, academia, professional organizations, civil society organizations, media, communities, and local groups.',
       p2: 'COHESION brings together evidence, technical expertise, capacity strengthening, and collaboration to address development challenges and foster practical, sustainable solutions. Through partnerships and engagement across sectors, the Foundation supports stakeholders and communities in strengthening programmes, building institutional and community capacities, and advancing inclusive and sustainable development.',
     },
     tilesLabel: 'What our work touches',
     team: {
       title: 'Meet the people who lead and guide COHESION',
-      text: 'Trustees, advisors, management and supervisors with experience in health, food and nutrition, education and the environment.',
+      text: 'Advisors, trustees, supervisors and management with experience in health, food and nutrition, education and the environment.',
     },
+    org: { title: 'Organisation chart', divisions: 'Divisions' },
   },
   team: {
     title: 'Our Team',
@@ -124,7 +126,7 @@ export const en = {
     title: 'Our Work',
     description: 'COHESION activities, stories from the field, the six areas we focus on and how we approach every programme.',
     subtitle: 'Activities, stories from the field, and how we approach every programme.',
-    updates: { eyebrow: 'Updates', title: 'Activities and stories' },
+    updates: { eyebrow: 'Updates', title: 'Activities and stories', back: 'Back to Our Work' },
     focus: { eyebrow: 'Areas of work', title: 'Where we focus' },
     approach: {
       eyebrow: 'Our approach',

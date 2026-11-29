@@ -10,7 +10,7 @@ const href = localePath(lang, `/about/team/${person.slug}/`);
 <a class="card" href={href} data-person={person.slug}>
   <Image class="card__img" src={personImage(person.photo)} alt={person.name} widths={[320, 560]} sizes="(min-width: 60rem) 22vw, (min-width: 40rem) 30vw, 70vw" loading="lazy" />
   <span class="card__name">{person.name}</span>
-  <span class="card__role">{person.role[lang]}</span>
+  {person.lines ? person.lines[lang].map((l) => <span class="card__role">{l}</span>) : <span class="card__role">{person.role[lang]}</span>}
   <span class="visually-hidden">{t(lang).team.viewProfile}</span>
 </a>
 <style>

@@ -11,7 +11,11 @@ export const config = {
   phone: '+62 8122 281026',
   phoneHref: 'tel:+628122281026',
   email: 'info@cohesion-foundation.org',
-  address: 'Ruko De Khirani No 3, Jl Bhakti ABRI, RT 04/RW 06, Kel. Sukamaju Baru, Kec. Tapos, Kota Depok, Jawa Barat 16455',
+  /** One entry per printed line, in the order the client gave. */
+  addressLines: ['Ruko De Khirani No 3', 'Jl Bhakti ABRI, RT 04/RW 06', 'Kel. Sukamaju Baru, Kec. Tapos', 'Kota Depok, Jawa Barat 16455', 'Indonesia'],
+  get address(): string {
+    return this.addressLines.join(', ');
+  },
   /** Not supplied yet. Empty string hides every LinkedIn link. */
   linkedin: '',
   profilePdf: '/COHESION-Organization-Profile.pdf',

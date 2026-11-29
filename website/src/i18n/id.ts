@@ -81,6 +81,7 @@ export const id: typeof en = {
       visionLabel: 'Visi kami',
       vision: 'Komunitas yang sehat, berdaya, dan inklusif, hidup dalam lingkungan yang berkelanjutan.',
       missionLabel: 'Misi kami',
+      valuesLabel: 'Nilai kami',
       mission:
         'Memajukan kesehatan, gizi, pendidikan, pemberdayaan, perlindungan sosial, dan kelestarian lingkungan melalui bukti, pengembangan kapasitas, pemberdayaan komunitas, penguatan kebijakan, dan kemitraan yang inklusif.',
     },
@@ -106,15 +107,16 @@ export const id: typeof en = {
     subtitle: 'Latar belakang kami, bagaimana COHESION diorganisasi, dan orang-orang yang memimpin serta membimbingnya.',
     bg: {
       eyebrow: 'Latar belakang',
-      title: 'Yayasan para ahli yang berakar di Depok',
+      title: 'Yayasan para ahli yang berakar di Indonesia',
       p1: 'Center of Health Environment Sustainable Innovation Outreach Nutrition (COHESION) adalah yayasan sosial dan kemanusiaan yang berkantor pusat di Indonesia. COHESION berkomitmen memajukan kesehatan, gizi, pendidikan, pemberdayaan, perlindungan sosial, dan kelestarian lingkungan. Yayasan bekerja dengan beragam pemangku kepentingan, termasuk lembaga pemerintah dan lembaga publik, sektor swasta, mitra pembangunan, donor, akademisi, organisasi profesi, organisasi masyarakat sipil, media, komunitas, dan kelompok lokal.',
       p2: 'COHESION menyatukan bukti, keahlian teknis, penguatan kapasitas, dan kolaborasi untuk menjawab tantangan pembangunan dan mendorong solusi yang praktis dan berkelanjutan. Melalui kemitraan dan keterlibatan lintas sektor, yayasan mendukung para pemangku kepentingan dan komunitas dalam memperkuat program, membangun kapasitas kelembagaan dan komunitas, serta memajukan pembangunan yang inklusif dan berkelanjutan.',
     },
     tilesLabel: 'Hal-hal yang kami sentuh',
     team: {
       title: 'Kenali orang-orang yang memimpin dan membimbing COHESION',
-      text: 'Pembina, penasihat, pengurus, dan pengawas yang berpengalaman di bidang kesehatan, pangan dan gizi, pendidikan, dan lingkungan.',
+      text: 'Penasihat, pembina, pengawas, dan pengurus yang berpengalaman di bidang kesehatan, pangan dan gizi, pendidikan, dan lingkungan.',
     },
+    org: { title: 'Struktur organisasi', divisions: 'Divisi' },
   },
   team: {
     title: 'Tim Kami',
@@ -126,7 +128,7 @@ export const id: typeof en = {
     title: 'Program Kami',
     description: 'Kegiatan COHESION, cerita dari lapangan, enam bidang fokus kami, dan cara kami menjalankan setiap program.',
     subtitle: 'Kegiatan, cerita dari lapangan, dan cara kami menjalankan setiap program.',
-    updates: { eyebrow: 'Kabar', title: 'Kegiatan dan cerita' },
+    updates: { eyebrow: 'Kabar', title: 'Kegiatan dan cerita', back: 'Kembali ke Program Kami' },
     focus: { eyebrow: 'Bidang kerja', title: 'Fokus kami' },
     approach: {
       eyebrow: 'Pendekatan kami',

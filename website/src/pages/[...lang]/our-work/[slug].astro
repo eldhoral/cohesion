@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import { updates, formatDate } from '../../../data/updates.ts';
+import { updateImage } from '../../../data/images.ts';
+import { localePath, t, type Locale } from '../../../i18n/index.ts';
+
+export function getStaticPaths() {
+  return [undefined, 'id'].flatMap((lang) => updates.map((u) => ({ params: { lang, slug: u.slug }, props: { update: u } })));
+}
+
+const lang: Locale = Astro.params.lang === 'id' ? 'id' : 'en';
+const d = t(lang);
+const { update } = Astro.props;
+const [cover, ...more] = update.photos;
+const back = localePath(lang, '/our-work/');
+const body = update.body[lang];
+// extra photos sit in the middle of the text: 3 paragraphs -> after 2, 4 -> after 2
+const mid = Math.ceil(body.length / 2);
+---
+<Base title={update.title[lang]} description={update.body[lang][0].slice(0, 155).replace(/\s+\S*$/, '') + '…'}>
+  <article class="section">
+    <div class="container article">
+      <nav class="crumbs" aria-label={d.common.breadcrumb}>
+        <a href={localePath(lang, '/')}>{d.common.home}</a> <span aria-hidden="true">/</span>
+        <a href={back}>{d.work.title}</a>
+      </nav>
+      <p class="article__meta"><time datetime={update.date}>{formatDate(update.date, lang)}</time> · {update.place[lang]}</p>
+      <h1>{update.title[lang]}</h1>
+      <Image class="article__cover" src={updateImage(cover.file)} alt={cover.alt[lang]} widths={[640, 1100, 1600]} sizes="(min-width: 60rem) 52rem, 92vw" loading="eager" style={cover.position ? `object-position: ${cover.position}` : undefined} />
+      <div class="article__body">
+        {body.slice(0, mid).map((para) => <p>{para}</p>)}
+        {more.map((p) => <Image class="article__inline" src={updateImage(p.file)} alt={p.alt[lang]} widths={[640, 1100]} sizes="(min-width: 60rem) 52rem, 92vw" loading="lazy" />)}
+        {body.slice(mid).map((para) => <p>{para}</p>)}
+      </div>
+      <a class="btn btn--outline" href={back}>← {d.work.updates.back}</a>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .article { max-width: 52rem; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: var(--step-small); margin-bottom: 2rem; }
+  .article__meta { font: 700 var(--step-eyebrow) var(--font-head); letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.75rem; }
+  h1 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem); margin-bottom: 2rem; }
+  .article__cover, .article__inline { width: 100%; height: auto; border-radius: var(--radius); }
+  .article__cover { max-height: 70vh; object-fit: cover; margin-bottom: 2rem; }
+  .article__body p { font-size: 1.125rem; }
+  .article__inline { margin: 1rem 0 2rem; }
+  .btn { margin-top: 1rem; }
+</style>

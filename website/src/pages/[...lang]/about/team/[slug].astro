@@ -26,6 +26,7 @@ const { person } = Astro.props;
         <div>
           <h1>{person.name}</h1>
           <p class="profile__role">{person.role[lang]}</p>
+          {person.lines && <ul class="profile__lines">{person.lines[lang].map((l) => <li>{l}</li>)}</ul>}
           {person.bio[lang].map((para) => <p>{para}</p>)}
           <a class="btn btn--outline" href={localePath(lang, '/about/') + '#team'}>← {d.team.back}</a>
         </div>
@@ -41,6 +42,7 @@ const { person } = Astro.props;
   h1 { font-size: clamp(2rem, 1.4rem + 2.5vw, 3rem); margin-bottom: 0.25rem; }
   .profile__role { display: inline-block; font: 700 var(--step-eyebrow) var(--font-head); letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 1.5rem; }
   .profile__grid p { max-width: 44rem; }
+  .profile__lines { list-style: none; padding: 0; margin: -0.75rem 0 1.5rem; color: var(--muted); font-weight: 600; }
   .btn { margin-top: 1rem; }
   @media (min-width: 50rem) { .profile__grid { grid-template-columns: 22rem 1fr; gap: 3rem; } }
 </style>

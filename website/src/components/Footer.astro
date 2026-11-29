@@ -27,7 +27,7 @@ const links = [
     </div>
     <div>
       <h2 class="footer__h">{d.footer.address}</h2>
-      <address>{config.address}</address>
+      <address>{config.addressLines.map((l) => <span>{l}</span>)}</address>
     </div>
     <div>
       <h2 class="footer__h">{d.footer.contact}</h2>
@@ -54,7 +54,10 @@ const links = [
   .brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; font: 800 1.25rem var(--font-head); margin-bottom: 1rem; }
   .footer__tag { max-width: 22rem; font-size: var(--step-small); }
   .footer__h { font: 700 var(--step-eyebrow) var(--font-head); letter-spacing: 0.14em; text-transform: uppercase; color: var(--yellow); margin-bottom: 1rem; }
-  address { font-style: normal; max-width: 20rem; }
+  address { font-style: normal; line-height: 1.45; }
+  address span { display: block; }
+  /* ponytail: one line at 14rem column width; text shrinks instead of wrapping */
+  .footer .btn--yellow { white-space: nowrap; font-size: 0.8125rem; padding-inline: 1rem; }
   ul { list-style: none; margin: 0; padding: 0; }
   li a { display: inline-block; padding: 0.4rem 0; }
   .footer__legal { margin-top: 2.5rem; padding-block: 1.25rem; border-top: 1px solid rgb(255 255 255 / 0.15); font-size: var(--step-small); }

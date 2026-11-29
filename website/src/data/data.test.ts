@@ -5,22 +5,23 @@ import { people, teamGroups } from './people.ts';
 import { advisors } from './advisors.ts';
 import { areas } from './areas.ts';
 import { updates } from './updates.ts';
-import { photos } from './photos.ts';
+import { photos, type Photo } from './photos.ts';
 import { publications } from './publications.ts';
 
 const assetDir = new URL('../assets/', import.meta.url);
 
-test('there are seven people with unique kebab-case slugs', () => {
-  assert.equal(people.length, 7);
+test('fifteen people (eight advisors) with unique kebab-case slugs', () => {
+  assert.equal(people.length, 15);
   const slugs = people.map((p) => p.slug);
-  assert.equal(new Set(slugs).size, 7);
+  assert.equal(new Set(slugs).size, 15);
   for (const s of slugs) assert.match(s, /^[a-z]+(-[a-z]+)*$/);
 });
 
-test('every person has a bio in BOTH languages (2+ paragraphs) and a photo file', () => {
+test('every person has a bio in BOTH languages and a photo file', () => {
   for (const p of people) {
     for (const lang of ['en', 'id'] as const) {
-      assert.ok(p.bio[lang].length >= 2, `${p.slug} ${lang} bio`);
+      // advisor bios are one paragraph in the client's file
+      assert.ok(p.bio[lang].length >= (p.group === 'advisors' ? 1 : 2), `${p.slug} ${lang} bio`);
       assert.ok(p.bio[lang].every((x) => x.trim().length > 40), `${p.slug} ${lang} paragraph`);
     }
     assert.ok(p.role.en && p.role.id, `${p.slug} role`);
@@ -39,9 +40,12 @@ test('eight advisors, each with two credential lines per language, and Verdi Yus
   assert.equal(advisors.length, 8);
   assert.ok(!advisors.some((a) => /Verdi/i.test(a.name)));
   for (const a of advisors) {
-    assert.equal(a.roles.en.length, 2, a.name);
-    assert.equal(a.roles.id.length, 2, a.name);
+    assert.equal(a.group, 'advisors', a.name);
+    assert.equal(a.lines?.en.length, 2, a.name);
+    assert.equal(a.lines?.id.length, 2, a.name);
   }
+  const names = advisors.map((a) => a.name.replace(/^((Prof|Dr|dr|Ir)\.\s)+/g, ''));
+  assert.deepEqual(names, [...names].sort(), 'advisors stay in alphabetical order');
 });
 
 test('people who are not on the website are absent from all data', () => {
@@ -69,7 +73,7 @@ test('areas of work are in the order the client asked for', () => {
 });
 
 test('team groups appear in governance order', () => {
-  assert.deepEqual(teamGroups.map((g) => g.key), ['trustees', 'advisors', 'management', 'supervisor']);
+  assert.deepEqual(teamGroups.map((g) => g.key), ['advisors', 'trustees', 'supervisor', 'management']);
   assert.deepEqual(teamGroups.find((g) => g.key === 'management')?.people?.map((p) => p.slug), [
     'eriana-asri',
     'amir-syarifudin',
@@ -78,26 +82,33 @@ test('team groups appear in governance order', () => {
   ]);
 });
 
-test('every stock photo has alt text in both languages, a credit and a file on disk', () => {
+test('every photo has alt text in both languages, a file on disk, and stock photos a credit', () => {
   const keys = Object.keys(photos);
-  assert.equal(keys.length, 23);
+  assert.equal(keys.length, 21);
   for (const [key, p] of Object.entries(photos)) {
     assert.ok(p.alt.en.trim() && p.alt.id.trim(), `${key} alt`);
-    assert.ok(p.credit.author.trim(), `${key} author`);
-    assert.match(p.credit.url, /^https:\/\/unsplash\.com\/photos\/[\w-]+$/, `${key} credit url`);
+    const credit = (p as Photo).credit;
+    if (credit) {
+      assert.ok(credit.author.trim(), `${key} author`);
+      assert.match(credit.url, /^https:\/\/unsplash\.com\/photos\/[\w-]+$/, `${key} credit url`);
+    }
     assert.ok(existsSync(new URL(`photos/${p.file}`, assetDir)), `${key} file ${p.file}`);
   }
 });
 
-test('every update points at a real photo key', () => {
-  for (const u of updates) assert.ok(u.photo in photos, u.photo);
-});
-
-test('updates exist in both languages and carry no invented dates', () => {
-  assert.equal(updates.length, 2);
+test('three articles, newest first, in both languages, with photos on disk', () => {
+  assert.equal(updates.length, 3);
+  const dates = updates.map((u) => u.date);
+  assert.deepEqual(dates, [...dates].sort().reverse(), 'newest first');
   for (const u of updates) {
-    assert.ok(u.title.en && u.title.id && u.summary.en && u.summary.id);
-    assert.ok(!('date' in u));
+    assert.match(u.date, /^\d{4}-\d{2}-\d{2}$/, u.slug);
+    assert.ok(u.title.en && u.title.id && u.place.en && u.place.id, u.slug);
+    assert.equal(u.body.en.length, u.body.id.length, `${u.slug} paragraphs match`);
+    assert.ok(u.photos.length >= 1, u.slug);
+    for (const p of u.photos) {
+      assert.ok(p.alt.en && p.alt.id, p.file);
+      assert.ok(existsSync(new URL(`updates/${p.file}`, assetDir)), p.file);
+    }
   }
 });
 

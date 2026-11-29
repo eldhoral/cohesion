@@ -1,8 +1,9 @@
 // Rules over the built site in dist/. Run: npm run build && npm run check
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { people } from '../src/data/people.ts';
+import { people, teamGroups } from '../src/data/people.ts';
 import { config } from '../src/config.ts';
+import { updates } from '../src/data/updates.ts';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
 const PROFILE = '/COHESION-Organization-Profile.pdf';
@@ -93,7 +94,10 @@ const rules = {
       if (count(h, /<h1[\s>]/g) !== 1) f.push(`${r}: expected exactly one <h1>`);
       if (h.includes(lang === 'en' ? 'href="/about/team/"' : 'href="/id/about/team/"')) f.push(`${r}: the team lives on this page now, do not link to /about/team/`);
       if (!/id="team"/.test(h)) f.push(`${r}: the team section (id="team") is missing`);
-      if (/data-division=/.test(h) || /Our structure|Struktur Kami/i.test(text(h))) f.push(`${r}: the "Our structure" section was removed at the client's request`);
+      const org = h.match(/<figure[^>]*data-org[\s\S]*?<\/figure>/)?.[0] || '';
+      if (!org) f.push(`${r}: org chart (data-org) missing`);
+      if (count(org, /data-org-division/g) !== 6) f.push(`${r}: org chart should list the 6 divisions`);
+      if (/<img/.test(org)) f.push(`${r}: org chart shows positions only, no photos`);
       const t = text(h);
       for (const bad of ['Head:', '[TBC]', 'Lanny', 'Tohom', 'Verdi']) if (t.includes(bad)) f.push(`${r}: must not contain "${bad}"`);
       for (const bad of ['Notarial Deed', 'Akta Notaris', 'Nurlela', 'Nurtela']) if (t.includes(bad)) f.push(`${r}: the notarial deed card was removed at the client's request; found "${bad}"`);
@@ -120,17 +124,14 @@ const rules = {
       for (const w of wrong) if (t0.includes(w)) f.push(`${r}: group names must be in the page language only, found "${w}"`);
       for (const w of ['being prepared', 'sedang disiapkan']) if (t0.includes(w)) f.push(`${r}: remove the "advisors are being prepared" note, found "${w}"`);
       const groups = [...h.matchAll(/data-group="([a-z]+)"/g)].map((m) => m[1]);
-      if (groups.join() !== 'trustees,advisors,management,supervisor') f.push(`${r}: groups wrong: ${groups.join(',')}`);
+      if (groups.join() !== 'advisors,trustees,supervisor,management') f.push(`${r}: groups wrong: ${groups.join(',')}`);
       const cards = [...h.matchAll(/data-person="([a-z-]+)"/g)].map((m) => m[1]);
-      if (cards.join() !== people.map((p) => p.slug).join()) f.push(`${r}: person cards wrong: ${cards.join(',')}`);
+      if (cards.join() !== teamGroups.flatMap((g) => g.people ?? []).map((p) => p.slug).join()) f.push(`${r}: person cards wrong: ${cards.join(',')}`);
       for (const p of people) {
         const href = (lang === 'en' ? '' : '/id') + `/about/team/${p.slug}/`;
         if (!h.includes(`href="${href}"`)) f.push(`${r}: no link to ${href}`);
         if (!pages[href]) f.push(`${href}: profile page missing`);
       }
-      const adv = h.match(/<article[^>]*data-advisor[\s\S]*?<\/article>/g) || [];
-      if (adv.length !== 8) f.push(`${r}: expected 8 advisor cards, found ${adv.length}`);
-      if (adv.some((a) => /<a[\s>]/.test(a))) f.push(`${r}: advisor cards must not be links`);
     }
     for (const [r, to] of [['/about/team/', '/about/'], ['/id/about/team/', '/id/about/']]) {
       const h = redirects[r];
@@ -170,9 +171,11 @@ const rules = {
       if (cards.length !== 6 || cards.some((c) => !/<img /.test(c))) f.push(`${r}: all six focus cards must show a photo`);
       const ap = [...h.matchAll(/data-approach="([a-z]+)"/g)].map((m) => m[1]);
       if (ap.join() !== 'evidence,technical,partnerships') f.push(`${r}: approach cards wrong: ${ap.join(',')}`);
-      const ups = h.match(/<article class="update[\s\S]*?<\/article>/g) || [];
-      if (ups.length !== 2) f.push(`${r}: expected 2 update cards, found ${ups.length}`);
-      if (ups.some((u) => /<a[\s>]/.test(u))) f.push(`${r}: update cards must not be links yet`);
+      const ups = [...h.matchAll(/<a class="update"[^>]*href="([^"]+)"[^>]*data-date="([\d-]+)"/g)];
+      if (ups.length !== updates.length) f.push(`${r}: expected ${updates.length} article cards, found ${ups.length}`);
+      const dates = ups.map((m) => m[2]);
+      if (dates.join() !== [...dates].sort().reverse().join()) f.push(`${r}: articles must be newest first: ${dates.join(',')}`);
+      for (const [, href] of ups) if (!pages[href]) f.push(`${r}: article page missing: ${href}`);
       if (/\[DD|DD MMM/.test(h)) f.push(`${r}: placeholder date`);
     }
     return f;
@@ -218,7 +221,7 @@ const rules = {
       const order = [...h.matchAll(/data-contact="([a-z]+)"/g)].map((m) => m[1]);
       const want = config.linkedin ? 'office,email,whatsapp,linkedin' : 'office,email,whatsapp';
       if (order.join() !== want) f.push(`${r}: contact cards should be ${want}, got ${order.join()}`);
-      if (!text(h).includes(config.address)) f.push(`${r}: full office address missing`);
+      for (const l of config.addressLines) if (!text(h).includes(l)) f.push(`${r}: office address line missing: ${l}`);
       const map = h.match(/<iframe[^>]*>/)?.[0] || '';
       if (!/title="[^"]+"/.test(map) || !/loading="lazy"/.test(map)) f.push(`${r}: map iframe needs a title and loading=lazy`);
     }

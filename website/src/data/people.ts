@@ -1,8 +1,9 @@
 import type { L, Person } from './types.ts';
+import { advisors } from './advisors.ts';
 
 // Bios: ~/Downloads/Profil Tim Cohesion_v2a.pdf (English and Indonesian columns). Roles: final organization profile.
 
-export const people: Person[] = [
+const team: Person[] = [
   {
     slug: "elvina-karyadi",
     name: "Dr. Elvina Karyadi, MSc, PhD, SpGK",
@@ -138,15 +139,19 @@ export const people: Person[] = [
   },
 ];
 
+/** Everyone with a profile page: advisors first, then the rest of the team. */
+export const people: Person[] = [...advisors, ...team];
+
 const by = (group: Person['group']) => people.filter((p) => p.group === group);
 
 export const teamGroups: {
-  key: 'trustees' | 'advisors' | 'management' | 'supervisor';
+  key: Person['group'];
   title: L;
-  people?: Person[];
+  people: Person[];
 }[] = [
+  // Order asked by the client (feedback round 2): advisors, trustees, supervisors, management.
+  { key: 'advisors', title: { en: 'Board of Advisors', id: 'Penasihat' }, people: by('advisors') },
   { key: 'trustees', title: { en: 'Board of Trustees', id: 'Pembina' }, people: by('trustees') },
-  { key: 'advisors', title: { en: 'Board of Advisors', id: 'Penasihat' } },
-  { key: 'management', title: { en: 'Board of Management', id: 'Pengurus' }, people: by('management') },
   { key: 'supervisor', title: { en: 'Board of Supervisors', id: 'Pengawas' }, people: by('supervisor') },
+  { key: 'management', title: { en: 'Board of Management', id: 'Pengurus' }, people: by('management') },
 ];

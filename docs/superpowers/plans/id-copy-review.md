@@ -7,7 +7,7 @@ Drafted by Claude from the English text, for the client to review and correct:
 | File | What |
 |---|---|
 | `website/src/i18n/id.ts` | all navigation, footer, page headings, descriptions and button text; the six values; slider text; About, Our Work, Resources, Contact copy; 404 |
-| `website/src/data/advisors.ts` | the two credential lines for each of the eight advisors |
+| `website/src/data/advisors.ts` | the two credential lines and the biography of each of the eight advisors (English from "Advisor Profile_Cohesion-final") |
 | `website/src/data/areas.ts` | names and one-line descriptions of the six areas of work (the names match the division names in the mockup) |
 | `website/src/data/updates.ts` | titles, summaries and tags of the two updates |
 | `website/src/data/photos.ts` | Indonesian alt text of every stock photo |
