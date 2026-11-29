@@ -1,11 +1,16 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import vercel from '@astrojs/vercel';
 import { copyFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
   site: 'https://cohesion-foundation.org', // keep in sync with src/config.ts
+  output: 'static',
+  adapter: vercel({
+    webAnalytics: { enabled: true }
+  }),
   trailingSlash: 'always',
   build: { format: 'directory' },
   // the team now lives on the About page
