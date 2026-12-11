@@ -12,18 +12,18 @@ import WhatsAppFab from '../components/WhatsAppFab.astro';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { config } from '../config.ts';
-import { photo } from '../data/images.ts';
+import ogDefault from '../assets/og-default.png';
 import { altLocalePath, localePath, pathLocale, stripLocale, t } from '../i18n/index.ts';
 
 export interface Props {
   title: string;
   description: string;
-  /** link-preview photo (WhatsApp, Facebook, LinkedIn); defaults to the home hero */
+  /** link-preview photo (WhatsApp, Facebook, LinkedIn); defaults to the COHESION logo card */
   image?: ImageMetadata;
   /** square preview, for tight head-and-shoulders portraits that a wide crop would cut */
   imageSquare?: boolean;
 }
-const { title, description, image = photo('hero1').src, imageSquare = false } = Astro.props as Props;
+const { title, description, image = ogDefault, imageSquare = false } = Astro.props as Props;
 // 1200x630 is the wide size link previews expect; 'attention' crops around faces and detail instead of the centre
 const [ogW, ogH] = imageSquare ? [800, 800] : [1200, 630];
 const og = await getImage({ src: image, width: ogW, height: ogH, fit: 'cover', position: 'attention', format: 'jpg', quality: 80 });
