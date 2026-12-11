@@ -22,7 +22,7 @@ const cards = [
   ...(config.linkedin ? [{ key: 'linkedin', title: c.linkedin, text: c.linkedinText, href: config.linkedin }] : []),
 ];
 ---
-<Base title={c.title} description={c.description}>
+<Base title={c.title} description={c.description} image={hero.src}>
   <section class="hero" data-contact-hero>
     <Image class="hero__img photo-bw" src={hero.src} alt="" widths={[800, 1400, 2200]} sizes="100vw" loading="eager" />
     <div class="hero__shade"></div>

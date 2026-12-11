@@ -20,7 +20,7 @@ const hero = photo('workHero');
 const tones = ['navy', 'teal', 'green'] as const;
 const keys = ['evidence', 'technical', 'partnerships'] as const;
 ---
-<Base title={w.title} description={w.description}>
+<Base title={w.title} description={w.description} image={hero.src}>
   <PageHero lang={lang} title={w.title} subtitle={w.subtitle} image={hero.src} />
 
   <section class="section">

@@ -46,6 +46,10 @@ const rules = {
       if (h.includes('topstrip')) f.push(`${r}: top contact strip must be removed`);
       if (!h.includes('Kec. Tapos')) f.push(`${r}: footer lacks full address`);
       if (!h.includes(PROFILE)) f.push(`${r}: missing profile download link`);
+      // link previews (WhatsApp, Facebook, LinkedIn) need an absolute image URL that exists
+      const og = h.match(/property="og:image" content="([^"]+)"/)?.[1];
+      if (!og?.startsWith(config.site + '/')) f.push(`${r}: og:image missing or not absolute`);
+      else if (!existsSync(join(DIST, og.slice(config.site.length)))) f.push(`${r}: og:image file not in build: ${og}`);
     }
     return f;
   },

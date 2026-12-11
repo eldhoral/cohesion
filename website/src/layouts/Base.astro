@@ -9,14 +9,25 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFab from '../components/WhatsAppFab.astro';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { config } from '../config.ts';
+import { photo } from '../data/images.ts';
 import { altLocalePath, localePath, pathLocale, stripLocale, t } from '../i18n/index.ts';
 
 export interface Props {
   title: string;
   description: string;
+  /** link-preview photo (WhatsApp, Facebook, LinkedIn); defaults to the home hero */
+  image?: ImageMetadata;
+  /** square preview, for tight head-and-shoulders portraits that a wide crop would cut */
+  imageSquare?: boolean;
 }
-const { title, description } = Astro.props as Props;
+const { title, description, image = photo('hero1').src, imageSquare = false } = Astro.props as Props;
+// 1200x630 is the wide size link previews expect; 'attention' crops around faces and detail instead of the centre
+const [ogW, ogH] = imageSquare ? [800, 800] : [1200, 630];
+const og = await getImage({ src: image, width: ogW, height: ogH, fit: 'cover', position: 'attention', format: 'jpg', quality: 80 });
+const ogImage = new URL(og.src, config.site).href;
 const pathname = Astro.url.pathname;
 const lang = pathLocale(pathname);
 const here = stripLocale(pathname);
@@ -42,6 +53,11 @@ const fullTitle = here === '/' ? `${title} · COHESION` : `${title} · COHESION`
     <meta property="og:url" content={abs(lang)} />
     <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
     <meta property="og:locale:alternate" content={alt.lang === 'id' ? 'id_ID' : 'en_US'} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={String(ogW)} />
+    <meta property="og:image:height" content={String(ogH)} />
+    <meta name="twitter:card" content={imageSquare ? 'summary' : 'summary_large_image'} />
     <meta name="theme-color" content="#12304f" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <script is:inline>document.documentElement.classList.add('js');</script>

@@ -34,7 +34,7 @@ const group = (k: (typeof teamGroups)[number]['key']) => {
 // Chart rows: each pair sits side by side, as the client asked.
 const orgRows = [[group('advisors'), group('trustees')], [group('supervisor'), group('management')]];
 ---
-<Base title={a.title} description={a.description}>
+<Base title={a.title} description={a.description} image={hero.src}>
   <PageHero lang={lang} title={a.title} subtitle={a.subtitle} image={hero.src} />
 
   <section class="section">
