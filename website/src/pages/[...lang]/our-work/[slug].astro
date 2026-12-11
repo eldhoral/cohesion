@@ -18,7 +18,7 @@ const body = update.body[lang];
 // extra photos sit in the middle of the text: 3 paragraphs -> after 2, 4 -> after 2
 const mid = Math.ceil(body.length / 2);
 ---
-<Base title={update.title[lang]} description={String(body[0]).slice(0, 155).replace(/\s+\S*$/, '') + '…'}>
+<Base title={update.title[lang]} image={updateImage(cover.file)} description={String(body[0]).slice(0, 155).replace(/\s+\S*$/, '') + '…'}>
   <article class="section">
     <div class="container article">
       <nav class="crumbs" aria-label={d.common.breadcrumb}>
