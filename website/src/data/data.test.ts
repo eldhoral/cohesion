@@ -96,14 +96,15 @@ test('every photo has alt text in both languages, a file on disk, and stock phot
   }
 });
 
-test('three articles, newest first, in both languages, with photos on disk', () => {
-  assert.equal(updates.length, 3);
+test('four articles, newest first, in both languages, with photos on disk', () => {
+  assert.equal(updates.length, 4);
   const dates = updates.map((u) => u.date);
   assert.deepEqual(dates, [...dates].sort().reverse(), 'newest first');
   for (const u of updates) {
     assert.match(u.date, /^\d{4}-\d{2}-\d{2}$/, u.slug);
     assert.ok(u.title.en && u.title.id && u.place.en && u.place.id, u.slug);
     assert.equal(u.body.en.length, u.body.id.length, `${u.slug} paragraphs match`);
+    assert.equal(typeof u.body.en[0], 'string', `${u.slug} opens with a paragraph (card excerpt)`);
     assert.ok(u.photos.length >= 1, u.slug);
     for (const p of u.photos) {
       assert.ok(p.alt.en && p.alt.id, p.file);

@@ -81,6 +81,50 @@ const all: Update[] = [
     // portrait group photo: keep the people, not the canopy, in landscape crops
     photos: [{ file: 'brin-1.jpg', position: '50% 72%', alt: { en: 'The COHESION and ASL team with BRIN staff outside the BRIN office in Yogyakarta', id: 'Tim COHESION dan ASL bersama staf BRIN di depan Kantor BRIN Yogyakarta' } }],
   },
+  // Text: "Artikel_Pertemuan_Strategis_COHESION_ID_EN" (Word doc from the client, both languages supplied); photos from the Drive links in it.
+  // Light copy edits only: dateline dropped (the meta line shows date and place), typos and plurals in the English
+  // ("Trusteees", "Board of Trustee", "make most of", "climate-change", "strategic development partners", "private sectors"),
+  // British "organisation" to match "programmes", "grounded in evidence (evidence-based)" -> "evidence-based",
+  // list punctuation evened out; Indonesian "social" -> "sosial" and a comma after "28 Oktober 2026".
+  {
+    slug: 'strategic-meeting-with-board-of-advisors',
+    date: '2026-12-05',
+    place: { en: 'Jakarta', id: 'Jakarta' },
+    title: {
+      en: 'Strengthening Foundations, Sharpening Direction: COHESION Holds Strategic Meeting with Board of Advisors',
+      id: 'Menguatkan Fondasi, Menajamkan Arah: COHESION Gelar Pertemuan Strategis bersama Dewan Penasihat',
+    },
+    body: {
+      en: [
+        'COHESION Foundation (Center of Health, Environment, Sustainable Innovation, Outreach and Nutrition) held its first Strategic Meeting with its Board of Advisors at Hotel Akmani, Jakarta, on Saturday, 5 December 2026. The meeting marked an opportunity for introductions and open discussions to gather strategic insights and recommendations to help shape COHESION’s future direction and priorities.',
+        'Dr. Elvina Karyadi, MSc, PhD, SpGK, Chair of COHESION’s Board of Trustees, officially opened the event, which was attended by members of the Foundation’s Board of Trustees, Board of Management and Board of Supervisors, together with seven members of the Board of Advisors: Ir. Adhi S. Lukman; Dr. Ir. Albertus Sulaiman, SSi, MSi.; Ir. Doddy Izwardy, MA, PhD.; Donny Utoyo, ST, MSi.; Franky Zamzani, S.Hut, M.Env.; Prof. dr. Muchtaruddin Mansyur, MS, SpOK, PhD.; and Dr. Sunawang Rahardjo, MSc. In her opening remarks, Dr. Elvina expressed her hope that COHESION, newly established on 28 October 2026, would help fill development gaps in areas that remain largely unaddressed.',
+        'Eriana Asri, Chair of the Board of Management, and Rozy Afrial Jafar, member of the Board of Trustees, then presented COHESION’s profile and overview. The Foundation’s programme areas span nutrition and health, food systems, climate and environment, research and capacity building, and monitoring, evaluation and learning (MEL). In carrying out its initiatives, COHESION is committed to adopting a quadruple helix and ecosystem approach through strategic partnerships with government, industry and the private sector, development partners, academia, and local communities.',
+        'The advisors encouraged COHESION to strengthen its position as a strategic development partner as it prepares its 2027 workplan. During the strategic discussion, COHESION was advised to engage both government and the private sector, ensure that research translates into health and nutrition impact at the household level, and make the most of digital technologies and funding opportunities in the field of climate change.',
+        'In order to strengthen COHESION’s role beyond that of an implementing organisation in social and humanitarian initiatives, the meeting identified three key strategic priorities:',
+        [
+          'Strengthening institutional credibility and organisational capacity',
+          'Developing evidence-based flagship programmes',
+          'Expanding strategic partnerships and diversifying funding sources',
+        ],
+      ],
+      id: [
+        'Yayasan COHESION (Center of Health, Environment, Sustainable Innovation, Outreach and Nutrition) menggelar Pertemuan Strategis perdana bersama Dewan Penasihat di Hotel Akmani, Jakarta, pada Sabtu (5/12). Pertemuan ini menjadi momentum perkenalan sekaligus ruang diskusi untuk menghimpun masukan strategis bagi arah dan langkah COHESION ke depan.',
+        'Ketua Pembina COHESION, Dr. Elvina Karyadi, MSc, PhD, SpGK, membuka acara yang turut dihadiri oleh jajaran Pembina, Pengurus, Pengawas Yayasan, serta tujuh anggota Dewan Penasihat. Dewan Penasihat tersebut adalah Ir. Adhi S. Lukman; Dr. Ir. Albertus Sulaiman, SSi, MSi.; Ir. Doddy Izwardy, MA, PhD.; Donny Utoyo, ST, MSi.; Franky Zamzani, S.Hut, M.Env.; Prof. dr. Muchtaruddin Mansyur, MS, SpOK, PhD.; dan Dr. Sunawang Rahardjo, MSc. Dalam sambutannya, Dr. Elvina berharap COHESION, yang baru berdiri pada 28 Oktober 2026, dapat mengisi kesenjangan pembangunan yang belum banyak tersentuh.',
+        'Selanjutnya, Ketua Pengurus Eriana Asri dan Anggota Pembina Rozy Afrial Jafar menjelaskan profil COHESION. Fokus program lembaga ini mencakup bidang gizi dan kesehatan, sistem pangan, iklim dan lingkungan, riset dan penguatan kapasitas, hingga pemantauan, evaluasi dan pembelajaran. Dalam menjalankan inisiatifnya, COHESION berkomitmen menerapkan pendekatan kolaborasi quadruple helix melalui kemitraan strategis bersama pemerintah, industri dan sektor swasta, mitra pembangunan, akademisi, serta komunitas lokal.',
+        'Para penasihat mendorong COHESION untuk memperkuat posisi sebagai mitra strategis pembangunan dalam menyongsong rencana kerja tahun 2027. Dalam sesi diskusi strategi, COHESION diarahkan untuk menggandeng pemerintah dan dunia usaha, memastikan riset benar-benar berdampak langsung pada kesehatan dan gizi hingga tingkat rumah tangga, serta mengoptimalkan teknologi digital dan peluang pendanaan di bidang perubahan iklim.',
+        'Guna mewujudkan peran yang lebih besar dari sekadar pelaksana kegiatan sosial dan kemanusiaan, pertemuan ini menetapkan tiga prioritas utama bagi COHESION:',
+        [
+          'Memperkuat kredibilitas dan kapasitas kelembagaan',
+          'Mengembangkan program unggulan berbasis bukti (evidence-based)',
+          'Memperluas jejaring kemitraan dan diversifikasi sumber pendanaan',
+        ],
+      ],
+    },
+    photos: [
+      { file: 'advisors-1.jpg', alt: { en: 'COHESION’s boards and advisors in a group photo in front of the “Pertemuan Strategis Yayasan COHESION” slide', id: 'Foto bersama jajaran COHESION dan Dewan Penasihat di depan layar “Pertemuan Strategis Yayasan COHESION”' } },
+      { file: 'advisors-2.jpg', alt: { en: 'Dr. Elvina Karyadi speaks into a microphone beside the projected meeting title slide', id: 'Dr. Elvina Karyadi memberikan sambutan di samping layar bertuliskan judul pertemuan' } },
+    ],
+  },
 ];
 
 /** Newest first, as the client asked. */

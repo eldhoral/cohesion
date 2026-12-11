@@ -18,7 +18,7 @@ const body = update.body[lang];
 // extra photos sit in the middle of the text: 3 paragraphs -> after 2, 4 -> after 2
 const mid = Math.ceil(body.length / 2);
 ---
-<Base title={update.title[lang]} description={update.body[lang][0].slice(0, 155).replace(/\s+\S*$/, '') + '…'}>
+<Base title={update.title[lang]} description={String(body[0]).slice(0, 155).replace(/\s+\S*$/, '') + '…'}>
   <article class="section">
     <div class="container article">
       <nav class="crumbs" aria-label={d.common.breadcrumb}>
@@ -29,9 +29,9 @@ const mid = Math.ceil(body.length / 2);
       <h1>{update.title[lang]}</h1>
       <Image class="article__cover" src={updateImage(cover.file)} alt={cover.alt[lang]} widths={[640, 1100, 1600]} sizes="(min-width: 60rem) 52rem, 92vw" loading="eager" style={cover.position ? `object-position: ${cover.position}` : undefined} />
       <div class="article__body">
-        {body.slice(0, mid).map((para) => <p>{para}</p>)}
+        {body.slice(0, mid).map((para) => (Array.isArray(para) ? <ul>{para.map((li) => <li>{li}</li>)}</ul> : <p>{para}</p>))}
         {more.map((p) => <Image class="article__inline" src={updateImage(p.file)} alt={p.alt[lang]} widths={[640, 1100]} sizes="(min-width: 60rem) 52rem, 92vw" loading="lazy" />)}
-        {body.slice(mid).map((para) => <p>{para}</p>)}
+        {body.slice(mid).map((para) => (Array.isArray(para) ? <ul>{para.map((li) => <li>{li}</li>)}</ul> : <p>{para}</p>))}
       </div>
       <a class="btn btn--outline" href={back}>← {d.work.updates.back}</a>
     </div>
@@ -45,7 +45,10 @@ const mid = Math.ceil(body.length / 2);
   h1 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem); margin-bottom: 2rem; }
   .article__cover, .article__inline { width: 100%; height: auto; border-radius: var(--radius); }
   .article__cover { max-height: 70vh; object-fit: cover; margin-bottom: 2rem; }
-  .article__body p { font-size: 1.125rem; }
-  .article__inline { margin: 1rem 0 2rem; }
+  .article__body p, .article__body li { font-size: 1.125rem; }
+  .article__body ul { padding-left: 1.5rem; margin-bottom: 1.5rem; }
+  .article__body li + li { margin-top: 0.4rem; }
+  /* portrait photos keep their shape but stay within the screen */
+  .article__inline { margin: 1rem 0 2rem; width: auto; max-width: 100%; max-height: 80vh; }
   .btn { margin-top: 1rem; }
 </style>
