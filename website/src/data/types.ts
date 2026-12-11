@@ -21,7 +21,8 @@ export type Update = {
   date: string;
   place: L;
   title: L;
-  body: L<string[]>;
+  /** paragraphs; an array item renders as a bullet list. The first item must be a paragraph (card excerpt). */
+  body: L<(string | string[])[]>;
   /** files in src/assets/updates/; the first is the cover. position = CSS object-position for crops. */
   photos: { file: string; alt: L; position?: string }[];
 };
